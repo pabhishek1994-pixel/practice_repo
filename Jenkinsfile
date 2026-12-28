@@ -4,8 +4,8 @@ pipeline {
         stage("checkout") {
             steps {
                 checkout ([
-                    $Class: 'GitSCM',
-                    branches: [['*/main']],
+                    $class: 'GitSCM',
+                    branches: [[name: '*/main']],
                     userRemoteConfigs: [[
                         url: 'https://github.com/pabhishek1994-pixel/terraform_prj.git',
                         credentialsID: 'git-token'
