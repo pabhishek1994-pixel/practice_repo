@@ -1,13 +1,13 @@
 pipeline {
     agent any
-    stages {
-        parameters {
+    parameters {
             choice (
                 name: 'BRANCH',
                 choices: ['main','dev','qa','prod'],
                 description: 'select the branch of it'
             )
-        }
+        } 
+    stages {
         stage("checkout") {
             steps {
                checkout([
