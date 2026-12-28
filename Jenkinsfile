@@ -10,7 +10,7 @@ pipeline {
     stages {
         stage ('checkout') {
             steps {
-                checkout: ([
+                checkout([
                     $class: 'GitSCM',
                     branches: [[name: "*/${params.BRANCH}"]],
                     userRemoteConfigs: [[
