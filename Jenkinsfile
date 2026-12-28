@@ -27,5 +27,15 @@ pipeline {
                 '''
             }
         }
+
+        stage ('Need to check the build number') {
+            steps {
+                sh '''
+                  echo "the build number for this is ${BUILD_NUMBER}"
+                  echo "the build url is ${BUILD_URL}"
+                  echo "the build id is ${BUILD_ID}"
+                '''
+            }
+        }
     }
 }
