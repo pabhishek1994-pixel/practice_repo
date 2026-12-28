@@ -1,26 +1,26 @@
 pipeline {
     agent any
     parameters {
-            choice (
-                name: 'BRANCH',
-                choices: ['main','dev','qa','prod'],
-                description: 'select the branch of it'
-            )
-        } 
+        choice (
+            name: 'BRANCH',
+            choices: ['main','dev'],
+            description: 'select the particular branch'
+        )
+    }
     stages {
-        stage("checkout") {
+        stage ('checkout') {
             steps {
-               checkout([
-                  $class: 'GitSCM',
-                  branches: [[name: "*/${params.BRANCH}"]],
-                  userRemoteConfigs: [[
-                    url: 'https://github.com/pabhishek1994-pixel/terraform_prj.git',
-                    credentailsID: 'git-token'
-                  ]]
-               ])
+                checkout:([
+                    $class: 'GitSCM',
+                    branches: [[name: "*/${params.BRANCH}"]],
+                    userRemoteConfigs: [[
+                        url: 'https://github.com/pabhishek1994-pixel/maven-my-app.git',
+                        credentials: 'git-token'
+                    ]]
+                ])
             }
         }
-        stage("list the files") {
+        stage ('listing the files in the repo') {
             steps {
                 sh '''
                   ls
