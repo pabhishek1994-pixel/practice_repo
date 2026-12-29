@@ -11,11 +11,11 @@ pipeline {
         stage('checkout') {
             steps {
                 checkout([
-                    $class: 'GitCSM',
+                    $class: 'GitSCM',
                     branches: [[name:"*/${params.BRANCH}"]],
                     userRemoteConfigs: [[
                         url: 'https://github.com/pabhishek1994-pixel/sample-jenkins-repo.git',
-                        credentialsID: 'git-token'
+                        credentialsId: 'git-token'
                     ]]
                 ])
             }
