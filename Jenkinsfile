@@ -12,7 +12,7 @@ pipeline {
             steps{
                 checkout([
                     $class: 'GitSCM',
-                    branch: [[name:"*/${params.BRANCH}"]],
+                    branches: [[name:"*/${params.BRANCH}"]],
                     userRemoteConfigs: [[
                         url: 'https://github.com/pabhishek1994-pixel/sample-jenkins-repo.git',
                         credentialsId: 'git-token'
@@ -20,7 +20,7 @@ pipeline {
                 ])
             }
         }
-        stage(list_the_files) {
+        stage('list_the_files') {
             steps{
                 sh '''
                   ls
