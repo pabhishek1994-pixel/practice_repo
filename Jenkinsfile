@@ -1,29 +1,39 @@
 pipeline {
-    agent any
+    agent any 
     parameters {
         choice (
             name: 'BRANCH',
-            choices: ['main','dev'],
+            choices: ['main','dev','qa','test'],
             description: 'Select the branch'
         )
     }
-    stages{
+    stages {
         stage('checkout') {
-            steps {
+            steps{
                 checkout([
                     $class: 'GitSCM',
-                    branches: [[name:"*/${params.BRANCH}"]],
+                    branch: [[name:"*/${params.BRANCH}"]],
                     userRemoteConfigs: [[
-                        url: 'https://github.com/pabhishek1994-pixel/sample-jenkins-repo.git',
+                        url: 'https://github.com/pabhishek1994-pixel/terraform_prj.git',
                         credentialsId: 'git-token'
                     ]]
                 ])
             }
         }
+        stage(list_the_files) {
+            steps{
+                sh '''
+                  ls
+                '''
+            }
+        }
     }
-    post{
-        success{
-            echo "the pipeline is success"
+    post {
+        success {
+            echo 'stages got sucecessfulle completed'
+        }
+        failure {
+            echo 'failed ur stages'
         }
     }
 }
