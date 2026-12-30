@@ -14,7 +14,7 @@ pipeline {
                     $class: 'GitSCM',
                     branch: [[name:"*/${params.BRANCH}"]],
                     userRemoteConfigs: [[
-                        url: 'https://github.com/pabhishek1994-pixel/terraform_prj.git',
+                        url: 'https://github.com/pabhishek1994-pixel/sample-jenkins-repo.git',
                         credentialsId: 'git-token'
                     ]]
                 ])
